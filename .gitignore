@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.log
+.env
+.wb2api/
+credentials.json
+login_token.json
+config.json.bak*
+*.pem
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
