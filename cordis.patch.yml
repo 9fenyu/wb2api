@@ -1,0 +1,6 @@
+# dsh-wb2api: one DSH Host-plugin row. It supervises the bundled wb2api bridge
+# and registers the local endpoint as a pi-ai provider route named wb2api.
+- insert:
+    - id: dsh-wb2api
+      name: dsh-wb2api
+      config: {}
