@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "WorkBuddy 反代桥（wb2api）",
+    "description": "在 127.0.0.1:8795 启动随包附带的本地 wb2api 桥，并把它的 OpenAI 兼容模型以提供方路由 wb2api 加入 DSH。wb2api_login、wb2api_status、wb2api_models 三个工具用来登录自己的 WorkBuddy 账号、查看桥状态和模型列表。需要 PATH 中有 Python 3.10 或更新版本；插件不包含、也不会替别人保存或共享账号凭证。"
+  }
+}
