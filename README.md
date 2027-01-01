@@ -6,6 +6,34 @@
 
 > 非官方项目。它通过 WorkBuddy / CodeBuddy 的登录授权和接口转发请求，上游更新后不保证一直可用。请使用你自己的账号，并遵守账号的适用规则。
 
+## 在 DSH 里作为插件安装（0.2.0 起）
+
+同一个仓库现在也是一个 **DeepSeek Harness（DSH）Host 插件包**：装进 DSH 后，它负责启动随包附带的 wb2api 桥，并把桥的模型加进 DSH 的模型选择器；不想用插件、只想单独跑 Python 的人仍可按下面的原步骤使用。
+
+**要求**：DSH `0.3.0-rc.3` 或兼容的 0.3.x；Windows / macOS / Linux 上可用 `python`（3.10+，已在 PATH 中）或 `py -3`。需要你自己的 WorkBuddy 账号，首次使用要完成一次授权。如果 `python` 不在 PATH，可把环境变量 `DSH_WB2API_PYTHON` 设为解释器的绝对路径，或在插件配置里写 `python`。
+
+**安装 GitHub 源**（社区目录收录后也可以直接在插件市场搜 `wb2api` / `WorkBuddy bridge`）：
+
+```sh
+dsh plugin --profile <你的 profile 名> add github:9fenyu/wb2api
+```
+
+也可以在 DSH 的插件管理里添加这个 GitHub 仓库，或在本地解压后安装这个目录。安装后启用 **WorkBuddy 反代桥（wb2api）** / **WorkBuddy bridge (wb2api)**：
+
+1. 启用插件。它会检查 `http://127.0.0.1:8795`：已有外部 wb2api 就复用且不接管；没有就自己用 Python 启动一份随包的桥，并只会在插件停用时结束自己启动的那份进程。
+2. 它把桥注册成 DSH 的模型提供方路由 `wb2api`（界面里显示为 **WorkBuddy (wb2api)**）。首次注册时先列出自带的两个常见模型，桥返回真实 `/v1/models` 后用实际目录更新；所以你的账号有哪些模型，选择器里就出现哪些。
+3. 插件在 DSH 的凭据存储里登记 `WB2API_LOCAL_KEY`，值只是本机回环接口用的占位密钥 `sk-wb-local`（或你 `config.json` 里的 `client_key`），**不是** WorkBuddy 账号令牌。真正的账号凭证仍只保存在 `~/.wb2api/credentials.json`。
+
+**第一次在 DSH 里登录**：开一个新会话，让 Agent 调用 `wb2api_login`，或直接说“用 wb2api_login 登录”。工具会返回一条约 10 分钟内有效的授权链接；只在你自己的浏览器里用本人的 WorkBuddy 账号确认。链接等同于临时登录凭据，会出现在这次会话记录里，不要截图或转发给别人。确认后，选择器里 **WorkBuddy (wb2api)** 路由下的模型就可以用了；可用 `wb2api_status` 看登录状态、用 `wb2api_models` 看/刷新模型目录。
+
+| 工具 | 作用 |
+| --- | --- |
+| `wb2api_login` | 发起一次 WorkBuddy 授权并返回授权链接；已有登录流程在等待时返回原链接。 |
+| `wb2api_status` | 看本地桥是否在线、是外部复用还是插件启动、有没有凭证、当前公布哪些模型。不返回任何令牌。 |
+| `wb2api_models` | 用本机占位密钥向桥查询实际可用的模型 ID，并刷新 DSH 里的模型目录。 |
+
+**插件相关文件**：`package.json`（`dsh.bundle` 清单）、`cordis.patch.yml`、`index.js`（Host 插件）、`locale/` 和 `icon.svg`。Python 反代本体仍是下面的 `main.py` 等文件。停止/卸载插件会撤回 `wb2api` 路由与三个工具，并结束它自己启动的桥；外部已在运行的实例不受影响。卸载后 `WB2API_LOCAL_KEY` 这个本地占位条目可能还在 DSH 凭据存储里，可在凭据设置里手动删掉。
+
 ## 它能做什么
 
 - 在本机提供 `http://127.0.0.1:8795/v1`，接口风格与 OpenAI 一致。
