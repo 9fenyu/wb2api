@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="WorkBuddy bridge">
+  <title>WorkBuddy bridge</title>
+  <path d="M6 12.5h18.5a2 2 0 0 1 2 2v1.2" fill="none" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M21.8 15.7l4.7 4.4-4.7 4.4" fill="none" stroke="#3b82f6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M30 23.5H11.5a2 2 0 0 1-2-2v-1.2" fill="none" stroke="#14b8a6" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M14.2 20.3L9.5 15.9l4.7-4.4" fill="none" stroke="#14b8a6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="6.5" cy="12.5" r="1.6" fill="#3b82f6"/>
+  <circle cx="29.5" cy="23.5" r="1.6" fill="#14b8a6"/>
+</svg>
