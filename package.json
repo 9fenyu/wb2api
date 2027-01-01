@@ -1,0 +1,40 @@
+{
+  "name": "dsh-wb2api",
+  "version": "0.2.0",
+  "description": "Runs the local wb2api WorkBuddy bridge and registers it as a model provider in DeepSeek Harness.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.3",
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "config.json",
+    "main.py",
+    "server.py",
+    "upstream.py",
+    "sanitize.py",
+    "creds.py",
+    "wb_atrest.py",
+    "login.bat",
+    "login.sh",
+    "start.bat",
+    "start.sh",
+    "start-hidden.vbs"
+  ]
+}
