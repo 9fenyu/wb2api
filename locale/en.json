@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "WorkBuddy bridge (wb2api)",
+    "description": "Runs the bundled local wb2api bridge on 127.0.0.1:8795 and adds its OpenAI-compatible models to DSH as the provider route wb2api. Tools wb2api_login, wb2api_status and wb2api_models help sign in to your own WorkBuddy account, check the bridge and list its models. Requires Python 3.10 or newer on PATH; the plugin never contains or shares account credentials."
+  }
+}
